@@ -1,0 +1,68 @@
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+    
+        {
+            "type": "cspy",
+            "request": "launch",
+            "name": "Launch: cyt4bb7_cm_7_1.Debug",
+            "target": "arm",
+            "program": "${workspaceFolder}\\project\\iar\\project_config\\Debug_m7_1\\Exe\\cyt4bb7_cm_7_1.out",
+            "driver": "CMSIS DAP",
+            "stopOnSymbol": "main",
+            "workbenchPath": "${command:iar-config.toolchain}",
+            "projectPath": "${workspaceFolder}\\project\\iar\\project_config\\cyt4bb7_cm_7_1.ewp",
+            "projectConfiguration": "Debug",
+            "driverOptions": [
+                "--crun=disabled",
+                "--endian=little",
+                "--cpu=Cortex-M7",
+                "--fpu=VFPv5_D16",
+                "-p",
+                "$TOOLKIT_DIR$\\config\\debugger\\Infineon\\CYT4BB_M7.ddf",
+                "--semihosting",
+                "--device=CYT4BB_M7",
+                "--multicore_nr_of_cores=1",
+                "--drv_tpiu_regbase=0xE008E002",
+                "--jet_probe=cmsisdap",
+                "--jet_standard_reset=7,0,0",
+                "--reset_style=\"0,-,0,Disabled (no reset)",
+                "--reset_style=\"1,-,0,Software",
+                "--reset_style=\"2,-,0,Hardware",
+                "--reset_style=\"3,-,0,Core",
+                "--reset_style=\"4,Traveo2_CM7_SystemReset,0,System",
+                "--reset_style=\"7,Traveo2_CM7_ResetAndAcquireDevice,1,Reset and halt after bootloader",
+                "--drv_interface=SWD",
+                "--drv_interface_speed=10000",
+                "--drv_catch_exceptions=0xff0",
+                "--jet_board_cfg=D:\\IAR\\arm/config/debugger/Infineon/CYT4.ProbeConfig",
+                "--jet_board_did=M7_1"
+            ],
+            "buildBeforeDebugging": "Disabled",
+            "download": {
+                "extraImages": [
+                    {
+                        "image": "C:\\Users\\lenovo\\Desktop\\Legged_Wheel_co\\project\\iar\\project_config\\cyt4bb7_cm_7_0.ewx",
+                        "offset": "0",
+                        "suppressDownload": false
+                    },
+                    {
+                        "image": "C:\\Users\\lenovo\\Desktop\\Legged_Wheel_co\\project\\iar\\project_config\\Debug_m7_0\\Exe\\cyt4bb7_cm_7_0.hex",
+                        "offset": "0",
+                        "suppressDownload": false
+                    }
+                ],
+                "deviceMacros": [
+                    "$TOOLKIT_DIR$\\config\\debugger\\Infineon\\CYT4BB_M7.dmac",
+                    "$TOOLKIT_DIR$\\config\\debugger\\Infineon\\CYTVII_M7.dmac",
+                    "$TOOLKIT_DIR$\\config\\debugger\\Infineon\\CYTVII_Trace.dmac",
+                    "$TOOLKIT_DIR$\\config\\debugger\\Infineon\\CYTVII_Common.dmac"
+                ],
+                "flashLoader": "$TOOLKIT_DIR$\\config\\flashloader\\Infineon\\FlashCYT4_CF4M_WF256K.board"
+            }
+        }
+    ]
+}

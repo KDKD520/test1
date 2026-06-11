@@ -1,0 +1,213 @@
+#include "self_driver_pwm.h"
+
+//-------------------------------------------------------------------------------------------------------------------
+//说明 获取端口参数
+//备注 内部调用
+//-------------------------------------------------------------------------------------------------------------------
+gpio_pin_e get_pwm_pin (pwm_channel_e pwm_channel)
+{
+    gpio_pin_e pwm_pin;
+    switch(pwm_channel)
+    {
+        case tcpwm_ch00_p03_1 : pwm_pin = p03_1;   break;
+        case tcpwm_ch00_p06_1 : pwm_pin = p06_1;   break;
+        case tcpwm_ch01_p03_0 : pwm_pin = p03_0;   break;
+        case tcpwm_ch01_p06_3 : pwm_pin = p06_3;   break;
+        case tcpwm_ch02_p06_5 : pwm_pin = p06_5;   break;
+        case tcpwm_ch03_p02_4 : pwm_pin = p02_4;   break;
+        case tcpwm_ch03_p06_7 : pwm_pin = p06_7;   break;
+        case tcpwm_ch04_p02_3 : pwm_pin = p02_3;   break;
+        case tcpwm_ch04_p04_0 : pwm_pin = p04_0;   break;
+        case tcpwm_ch05_p02_2 : pwm_pin = p02_2;   break;
+        case tcpwm_ch05_p04_1 : pwm_pin = p04_1;   break;
+        case tcpwm_ch06_p02_1 : pwm_pin = p02_1;   break;
+        case tcpwm_ch07_p02_0 : pwm_pin = p02_0;   break;
+        case tcpwm_ch09_p05_0 : pwm_pin = p05_0;   break;
+        case tcpwm_ch10_p05_1 : pwm_pin = p05_1;   break;
+        case tcpwm_ch11_p05_2 : pwm_pin = p05_2;   break;
+        case tcpwm_ch11_p01_1 : pwm_pin = p01_1;   break;
+        case tcpwm_ch12_p05_3 : pwm_pin = p05_3;   break;
+        case tcpwm_ch12_p01_0 : pwm_pin = p01_0;   break;
+        case tcpwm_ch13_p05_4 : pwm_pin = p05_4;   break;
+        case tcpwm_ch13_p00_3 : pwm_pin = p00_3;   break;
+        case tcpwm_ch14_p00_2 : pwm_pin = p00_2;   break;
+        case tcpwm_ch15_p07_1 : pwm_pin = p07_1;   break;
+        case tcpwm_ch16_p07_3 : pwm_pin = p07_3;   break;
+        case tcpwm_ch17_p07_5 : pwm_pin = p07_5;   break;
+        case tcpwm_ch17_p00_1 : pwm_pin = p00_1;   break;
+        case tcpwm_ch18_p07_7 : pwm_pin = p07_7;   break;
+        case tcpwm_ch18_p00_0 : pwm_pin = p00_0;   break;
+        case tcpwm_ch19_p08_0 : pwm_pin = p08_0;   break;
+        case tcpwm_ch20_p08_1 : pwm_pin = p08_1;   break;
+        case tcpwm_ch21_p08_2 : pwm_pin = p08_2;   break;
+        case tcpwm_ch22_p08_3 : pwm_pin = p08_3;   break;
+        case tcpwm_ch22_p23_7 : pwm_pin = p23_7;   break;
+        case tcpwm_ch24_p09_0 : pwm_pin = p09_0;   break;
+        case tcpwm_ch25_p09_1 : pwm_pin = p09_1;   break;
+        case tcpwm_ch25_p23_4 : pwm_pin = p23_4;   break;
+        case tcpwm_ch26_p19_1 : pwm_pin = p19_1;   break;
+        case tcpwm_ch27_p19_2 : pwm_pin = p19_2;   break;
+        case tcpwm_ch28_p10_0 : pwm_pin = p10_0;   break;
+        case tcpwm_ch28_p19_3 : pwm_pin = p19_3;   break;
+        case tcpwm_ch28_p22_6 : pwm_pin = p22_6;   break;
+        case tcpwm_ch29_p10_1 : pwm_pin = p10_1;   break;
+        case tcpwm_ch29_p19_4 : pwm_pin = p19_4;   break;
+        case tcpwm_ch29_p22_5 : pwm_pin = p22_5;   break;
+        case tcpwm_ch30_p10_2 : pwm_pin = p10_2;   break;
+        case tcpwm_ch30_p20_0 : pwm_pin = p20_0;   break;
+        case tcpwm_ch30_p22_4 : pwm_pin = p22_4;   break;
+        case tcpwm_ch31_p10_3 : pwm_pin = p10_3;   break;
+        case tcpwm_ch31_p22_3 : pwm_pin = p22_3;   break;
+        case tcpwm_ch32_p10_4 : pwm_pin = p10_4;   break;
+        case tcpwm_ch32_p22_2 : pwm_pin = p22_2;   break;
+        case tcpwm_ch33_p22_1 : pwm_pin = p22_1;   break;
+        case tcpwm_ch34_p21_5 : pwm_pin = p21_5;   break;
+        case tcpwm_ch36_p12_0 : pwm_pin = p12_0;   break;
+        case tcpwm_ch36_p21_6 : pwm_pin = p21_6;   break;
+        case tcpwm_ch37_p12_1 : pwm_pin = p12_1;   break;
+        case tcpwm_ch37_p21_5 : pwm_pin = p21_5;   break;
+        case tcpwm_ch38_p12_2 : pwm_pin = p12_2;   break;
+        case tcpwm_ch39_p12_3 : pwm_pin = p12_3;   break;
+        case tcpwm_ch39_p21_3 : pwm_pin = p21_3;   break;
+        case tcpwm_ch40_p12_4 : pwm_pin = p12_4;   break;
+        case tcpwm_ch40_p21_2 : pwm_pin = p21_2;   break;
+        case tcpwm_ch41_p12_5 : pwm_pin = p12_5;   break;
+        case tcpwm_ch41_p21_1 : pwm_pin = p21_1;   break;
+        case tcpwm_ch42_p21_0 : pwm_pin = p21_0;   break;
+        case tcpwm_ch44_p13_1 : pwm_pin = p13_1;   break;
+        case tcpwm_ch45_p13_3 : pwm_pin = p13_3;   break;
+        case tcpwm_ch46_p13_5 : pwm_pin = p13_5;   break;
+        case tcpwm_ch47_p13_7 : pwm_pin = p13_7;   break;
+        case tcpwm_ch47_p20_3 : pwm_pin = p20_3;   break;
+        case tcpwm_ch48_p14_0 : pwm_pin = p14_0;   break;
+        case tcpwm_ch48_p20_2 : pwm_pin = p20_2;   break;
+        case tcpwm_ch49_p14_1 : pwm_pin = p14_1;   break;
+        case tcpwm_ch49_p20_1 : pwm_pin = p20_1;   break;
+        case tcpwm_ch50_p18_7 : pwm_pin = p18_7;   break;
+        case tcpwm_ch51_p18_6 : pwm_pin = p18_6;   break;
+        case tcpwm_ch52_p14_4 : pwm_pin = p14_4;   break;
+        case tcpwm_ch52_p18_5 : pwm_pin = p18_5;   break;
+        case tcpwm_ch53_p14_5 : pwm_pin = p14_5;   break;
+        case tcpwm_ch53_p18_4 : pwm_pin = p18_4;   break;
+        case tcpwm_ch54_p18_3 : pwm_pin = p18_3;   break;
+        case tcpwm_ch55_p18_2 : pwm_pin = p18_2;   break;
+        case tcpwm_ch56_p15_0 : pwm_pin = p15_0;   break;
+        case tcpwm_ch57_p15_1 : pwm_pin = p15_1;   break;
+        case tcpwm_ch57_p17_4 : pwm_pin = p17_4;   break;
+        case tcpwm_ch58_p15_2 : pwm_pin = p15_2;   break;
+        case tcpwm_ch58_p17_3 : pwm_pin = p17_3;   break;
+        case tcpwm_ch59_p15_3 : pwm_pin = p15_3;   break;
+        case tcpwm_ch59_p17_2 : pwm_pin = p17_2;   break;
+        case tcpwm_ch59_p11_2 : pwm_pin = p11_2;   break;
+        case tcpwm_ch60_p11_1 : pwm_pin = p11_1;   break;
+        case tcpwm_ch60_p17_1 : pwm_pin = p17_1;   break;
+        case tcpwm_ch61_p11_0 : pwm_pin = p11_0;   break;
+        case tcpwm_ch61_p17_0 : pwm_pin = p17_0;   break;
+        default: break;
+    }
+    return pwm_pin;
+}
+
+uint8_t get_pwm_ch (pwm_channel_e pwm_channel)
+{
+    uint8_t pwm_ch;
+
+    switch(pwm_channel)
+    {
+        case tcpwm_ch00_p03_1 : pwm_ch = 0 ;   break;
+        case tcpwm_ch00_p06_1 : pwm_ch = 0 ;   break;
+        case tcpwm_ch01_p03_0 : pwm_ch = 1 ;   break;
+        case tcpwm_ch01_p06_3 : pwm_ch = 1 ;   break;
+        case tcpwm_ch02_p06_5 : pwm_ch = 2 ;   break;
+        case tcpwm_ch03_p02_4 : pwm_ch = 3 ;   break;
+        case tcpwm_ch03_p06_7 : pwm_ch = 3 ;   break;
+        case tcpwm_ch04_p02_3 : pwm_ch = 4 ;   break;
+        case tcpwm_ch04_p04_0 : pwm_ch = 4 ;   break;
+        case tcpwm_ch05_p02_2 : pwm_ch = 5 ;   break;
+        case tcpwm_ch05_p04_1 : pwm_ch = 5 ;   break;
+        case tcpwm_ch06_p02_1 : pwm_ch = 6 ;   break;
+        case tcpwm_ch07_p02_0 : pwm_ch = 7 ;   break;
+        case tcpwm_ch09_p05_0 : pwm_ch = 9 ;   break;
+        case tcpwm_ch10_p05_1 : pwm_ch = 10;   break;
+        case tcpwm_ch11_p05_2 : pwm_ch = 11;   break;
+        case tcpwm_ch11_p01_1 : pwm_ch = 11;   break;
+        case tcpwm_ch12_p05_3 : pwm_ch = 12;   break;
+        case tcpwm_ch12_p01_0 : pwm_ch = 12;   break;
+        case tcpwm_ch13_p05_4 : pwm_ch = 13;   break;
+        case tcpwm_ch13_p00_3 : pwm_ch = 13;   break;
+        case tcpwm_ch14_p00_2 : pwm_ch = 14;   break;
+        case tcpwm_ch15_p07_1 : pwm_ch = 15;   break;
+        case tcpwm_ch16_p07_3 : pwm_ch = 16;   break;
+        case tcpwm_ch17_p07_5 : pwm_ch = 17;   break;
+        case tcpwm_ch17_p00_1 : pwm_ch = 17;   break;
+        case tcpwm_ch18_p07_7 : pwm_ch = 18;   break;
+        case tcpwm_ch18_p00_0 : pwm_ch = 18;   break;
+        case tcpwm_ch19_p08_0 : pwm_ch = 19;   break;
+        case tcpwm_ch20_p08_1 : pwm_ch = 20;   break;
+        case tcpwm_ch21_p08_2 : pwm_ch = 21;   break;
+        case tcpwm_ch22_p08_3 : pwm_ch = 22;   break;
+        case tcpwm_ch22_p23_7 : pwm_ch = 22;   break;
+        case tcpwm_ch24_p09_0 : pwm_ch = 24;   break;
+        case tcpwm_ch25_p09_1 : pwm_ch = 25;   break;
+        case tcpwm_ch25_p23_4 : pwm_ch = 25;   break;
+        case tcpwm_ch26_p19_1 : pwm_ch = 26;   break;
+        case tcpwm_ch27_p19_2 : pwm_ch = 27;   break;
+        case tcpwm_ch28_p10_0 : pwm_ch = 28;   break;
+        case tcpwm_ch28_p19_3 : pwm_ch = 28;   break;
+        case tcpwm_ch28_p22_6 : pwm_ch = 28;   break;
+        case tcpwm_ch29_p10_1 : pwm_ch = 29;   break;
+        case tcpwm_ch29_p19_4 : pwm_ch = 29;   break;
+        case tcpwm_ch29_p22_5 : pwm_ch = 29;   break;
+        case tcpwm_ch30_p10_2 : pwm_ch = 30;   break;
+        case tcpwm_ch30_p20_0 : pwm_ch = 30;   break;
+        case tcpwm_ch30_p22_4 : pwm_ch = 30;   break;
+        case tcpwm_ch31_p10_3 : pwm_ch = 31;   break;
+        case tcpwm_ch31_p22_3 : pwm_ch = 31;   break;
+        case tcpwm_ch32_p10_4 : pwm_ch = 32;   break;
+        case tcpwm_ch32_p22_2 : pwm_ch = 32;   break;
+        case tcpwm_ch33_p22_1 : pwm_ch = 33;   break;
+        case tcpwm_ch34_p21_5 : pwm_ch = 34;   break;
+        case tcpwm_ch36_p12_0 : pwm_ch = 36;   break;
+        case tcpwm_ch36_p21_6 : pwm_ch = 36;   break;
+        case tcpwm_ch37_p12_1 : pwm_ch = 37;   break;
+        case tcpwm_ch37_p21_5 : pwm_ch = 37;   break;
+        case tcpwm_ch38_p12_2 : pwm_ch = 38;   break;
+        case tcpwm_ch39_p12_3 : pwm_ch = 39;   break;
+        case tcpwm_ch39_p21_3 : pwm_ch = 39;   break;
+        case tcpwm_ch40_p12_4 : pwm_ch = 40;   break;
+        case tcpwm_ch40_p21_2 : pwm_ch = 40;   break;
+        case tcpwm_ch41_p12_5 : pwm_ch = 41;   break;
+        case tcpwm_ch41_p21_1 : pwm_ch = 41;   break;
+        case tcpwm_ch42_p21_0 : pwm_ch = 42;   break;
+        case tcpwm_ch44_p13_1 : pwm_ch = 44;   break;
+        case tcpwm_ch45_p13_3 : pwm_ch = 45;   break;
+        case tcpwm_ch46_p13_5 : pwm_ch = 46;   break;
+        case tcpwm_ch47_p13_7 : pwm_ch = 47;   break;
+        case tcpwm_ch47_p20_3 : pwm_ch = 47;   break;
+        case tcpwm_ch48_p14_0 : pwm_ch = 48;   break;
+        case tcpwm_ch48_p20_2 : pwm_ch = 48;   break;
+        case tcpwm_ch49_p14_1 : pwm_ch = 49;   break;
+        case tcpwm_ch49_p20_1 : pwm_ch = 49;   break;
+        case tcpwm_ch50_p18_7 : pwm_ch = 50;   break;
+        case tcpwm_ch51_p18_6 : pwm_ch = 51;   break;
+        case tcpwm_ch52_p14_4 : pwm_ch = 52;   break;
+        case tcpwm_ch52_p18_5 : pwm_ch = 52;   break;
+        case tcpwm_ch53_p14_5 : pwm_ch = 53;   break;
+        case tcpwm_ch53_p18_4 : pwm_ch = 53;   break;
+        case tcpwm_ch54_p18_3 : pwm_ch = 54;   break;
+        case tcpwm_ch55_p18_2 : pwm_ch = 55;   break;
+        case tcpwm_ch56_p15_0 : pwm_ch = 56;   break;
+        case tcpwm_ch57_p15_1 : pwm_ch = 57;   break;
+        case tcpwm_ch57_p17_4 : pwm_ch = 57;   break;
+        case tcpwm_ch58_p15_2 : pwm_ch = 58;   break;
+        case tcpwm_ch58_p17_3 : pwm_ch = 58;   break;
+        case tcpwm_ch59_p15_3 : pwm_ch = 59;   break;
+        case tcpwm_ch59_p17_2 : pwm_ch = 59;   break;
+        case tcpwm_ch59_p11_2 : pwm_ch = 59;   break;
+        case tcpwm_ch60_p11_1 : pwm_ch = 60;   break;
+        case tcpwm_ch60_p17_1 : pwm_ch = 60;   break;
+        case tcpwm_ch61_p11_0 : pwm_ch = 61;   break;
+        case tcpwm_ch61_p17_0 : pwm_ch = 61;   break;
+    }
+    return pwm_ch;
+}
